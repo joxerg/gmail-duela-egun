@@ -1,0 +1,34 @@
+/* El texto se pinta con un pseudo-elemento: no es un nodo del DOM,
+   así que no puede duplicarse por muchos re-renders que haga Gmail. */
+
+span[data-duela-egun]::after {
+  content: " " attr(data-duela-egun);
+  margin-left: 6px;
+  font-family: "Google Sans", Roboto, RobotoDraft, Helvetica, Arial, sans-serif;
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  opacity: 0.95;
+}
+
+/* Enviado hace poco */
+span[data-duela-tono="berria"]::after {
+  color: #6b7280;
+}
+
+/* Antigüedad media */
+span[data-duela-tono="ertaina"]::after {
+  color: #b45309;
+}
+
+/* Lleva tiempo sin respuesta */
+span[data-duela-tono="zaharra"]::after {
+  color: #e11d48;
+}
+
+/* Evita que la cabecera recorte la etiqueta */
+span[data-duela-egun] {
+  overflow: visible !important;
+  max-width: none !important;
+}
